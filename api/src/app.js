@@ -21,7 +21,7 @@ function obtenerIdPeticion(req) {
 export function crearApp() {
   const app = express();
 
-  // La API corre detrás del Nginx del servicio web; así se lee la IP real del cliente.
+  // La API corre detrás de un proxy (Nginx en Docker o Vercel); así se lee la IP real del cliente.
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
 

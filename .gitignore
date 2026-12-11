@@ -25,3 +25,4 @@ desktop.ini
 # Generados localmente
 qr-generados/
 coverage/
+.vercel

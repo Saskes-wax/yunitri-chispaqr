@@ -7,6 +7,8 @@ const esquemaEntorno = z.object({
   JWT_SECRET: z.string().min(32, 'debe tener al menos 32 caracteres'),
   JWT_EXPIRES_IN: z.string().default('8h'),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'silent']).default('info'),
+  // Conexiones por instancia. En Vercel cada función es una instancia, por eso ahí se usan pocas.
+  PG_POOL_MAX: z.coerce.number().int().positive().max(50).optional(),
 });
 
 function leerEntorno() {
@@ -15,8 +17,10 @@ function leerEntorno() {
     const problemas = resultado.error.issues
       .map((issue) => `  ${issue.path.join('.')}: ${issue.message}`)
       .join('\n');
-    console.error(`Configuración inválida en las variables de entorno:\n${problemas}`);
-    process.exit(1);
+    const mensaje = `Configuración inválida en las variables de entorno:\n${problemas}`;
+    console.error(mensaje);
+    // Se lanza un error en vez de cerrar el proceso: en Vercel así queda en los logs de la función.
+    throw new Error(mensaje);
   }
   return resultado.data;
 }
@@ -32,4 +36,5 @@ export const config = Object.freeze({
   jwtSecreto: entorno.JWT_SECRET,
   jwtExpiracion: entorno.JWT_EXPIRES_IN,
   nivelLog: entorno.LOG_LEVEL,
+  maxConexionesBD: entorno.PG_POOL_MAX ?? (process.env.VERCEL ? 3 : 10),
 });

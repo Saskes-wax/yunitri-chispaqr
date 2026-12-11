@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import { pool } from '../../db/pool.js';
 
-const TIEMPO_MAXIMO_MS = 1_000;
+// La base en la nube (Neon) se duerme sin uso y tarda un poco en despertar.
+const TIEMPO_MAXIMO_MS = 3_000;
 
 async function baseDeDatosResponde() {
   const espera = new Promise((_, rechazar) => {

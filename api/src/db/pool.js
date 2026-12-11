@@ -9,7 +9,7 @@ pg.types.setTypeParser(OID_NUMERIC, (valor) => valor);
 
 export const pool = new pg.Pool({
   connectionString: config.urlBaseDatos,
-  max: 10,
+  max: config.maxConexionesBD,
   idleTimeoutMillis: 30_000,
   connectionTimeoutMillis: 5_000,
   statement_timeout: 10_000,

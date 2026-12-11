@@ -11,7 +11,9 @@
     "test": "node --test --test-concurrency=1 test/unit/*.test.js test/integracion/*.test.js",
     "test:unit": "node --test test/unit/*.test.js",
     "lint": "eslint .",
-    "qr": "node --env-file=../.env scripts/generar-qr.js"
+    "qr": "node --env-file=../.env scripts/generar-qr.js",
+    "preparar-bd": "node --env-file=../.env scripts/preparar-bd.js",
+    "usuarios": "node --env-file=../.env scripts/usuarios.js"
   },
   "engines": {
     "node": ">=20"

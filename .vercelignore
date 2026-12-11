@@ -1,0 +1,12 @@
+# Archivos que Vercel no necesita para publicar ChispaQR
+api/test
+api/qr-generados
+api/Dockerfile
+api/.dockerignore
+web/Dockerfile
+web/nginx.conf
+web/servidor-local.mjs
+docs
+docker-compose.yml
+.env
+web/README.md
